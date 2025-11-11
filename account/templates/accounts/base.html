@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}Site{% endblock %}</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 40px;
+        }
+
+        .nav {
+            margin-bottom: 20px
+        }
+
+        .container {
+            max-width: 800px;
+        }
+
+        .card {
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 8px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav">
+        {% if user.is_authenticated %}
+        Hello, {{ user.get_full_name|default:user.username }} |
+        <a href="{% url 'dashboard' %}">Dashboard</a> |
+        <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+        <a href="{% url 'login' %}">Login</a> |
+        <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+    </div>
+    <div class="container card">
+        {% if messages %}
+        <ul>
+            {% for m in messages %}
+            <li>{{ m }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </div>
+</body>
+
+</html>
